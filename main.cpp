@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <string>
 #include <vector>
 #include "inventory.h"
@@ -30,20 +31,58 @@ int main() {
         std::cout << "4. Update Item" << std::endl;
         std::cout << "5. Exit" << std::endl;
         std::cout << "Enter your choice: ";
-        std::cin >> choice;
+        if (!(std::cin >> choice)) {
+            if (std::cin.eof()) {
+                break;
+            }
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid choice. Please enter a number (1-5)." << std::endl;
+            choice = 0;
+            continue;
+        }
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
         switch (choice) {
             case 1:
                 displayInventory(inventory);
                 break;
             case 2:
-                // Implementation for adding item
+                addItem(inventory);
                 break;
             case 3:
-                // Implementation for removing item
+                removeItem(inventory);
                 break;
             case 4:
-                // Implementation for updating item
+                {
+                    std::string itemName;
+                    Item updatedItem;
+
+                    std::cout << "Enter the name of the item to update: ";
+                    std::getline(std::cin >> std::ws, itemName);
+                    std::cout << "Enter the new item name: ";
+                    std::getline(std::cin, updatedItem.name);
+                    std::cout << "Enter the new category: ";
+                    std::getline(std::cin, updatedItem.category);
+                    std::cout << "Enter the new price: ";
+                    std::cin >> updatedItem.price;
+                    std::cout << "Enter the new quantity: ";
+                    std::cin >> updatedItem.quantity;
+
+                    if (std::cin.fail()) {
+                        if (std::cin.eof()) {
+                            choice = 5;
+                            break;
+                        }
+                        std::cout << "Invalid price or quantity." << std::endl;
+                        std::cin.clear();
+                        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                        break;
+                    }
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+                    updateItem(inventory, itemName, updatedItem);
+                }
                 break;
             case 5:
                 std::cout << "Exiting..." << std::endl;
