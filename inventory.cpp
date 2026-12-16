@@ -43,15 +43,14 @@ void removeItem(vector<Item>& inventory) {
     std::cout << "Enter the name of the item to remove: ";
     std::getline(std::cin >> std::ws, itemName);
 
-    auto it = std::remove_if(inventory.begin(), inventory.end(),
-                             [&itemName](const Item& item) { return item.name == itemName; });
-
-    if (it != inventory.end()) {
-        inventory.erase(it, inventory.end());
-        std::cout << "Item removed successfully." << std::endl;
-    } else {
-        std::cout << "Item not found." << std::endl;
+    for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+        if (it->name == itemName) {
+            inventory.erase(it);
+            std::cout << "Item removed successfully." << std::endl;
+            return;
+        }
     }
+    std::cout << "Item not found." << std::endl;
 }
 
 void updateItem(vector<Item>& inventory, const std::string& itemName, const Item& updatedItem) {
@@ -63,4 +62,25 @@ void updateItem(vector<Item>& inventory, const std::string& itemName, const Item
         }
     }
     std::cout << "Item not found." << std::endl;
+}
+
+void filterCategory(vector<Item>& inventory){
+    std::string categoryName;
+    std::cout << "Enter a search Category: ";
+    std::getline(std::cin >> std::ws, categoryName);
+    std::cout << std::endl;
+
+    bool found = false;
+    for (const Item& item : inventory) {
+        if (item.category == categoryName) {
+            std::cout << "Name: " << item.name << endl;
+            std::cout << "Price: $" << item.price << endl;
+            std::cout << "Quantity: " << item.quantity << endl;
+            std::cout << "------------------------" << endl;
+            found = true;
+        }
+    }
+    if (!found) {
+            std::cout << "Category not found." << std::endl;
+        }
 }

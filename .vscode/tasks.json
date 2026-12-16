@@ -11,6 +11,17 @@
                 "-o",
                 "${workspaceFolder}\\main.exe"
             ],
+            "osx": {
+                "command": "/usr/bin/clang++",
+                "args": [
+                    "-fcolor-diagnostics",
+                    "-fansi-escape-codes",
+                    "-g",
+                    "${workspaceFolder}/*.cpp",
+                    "-o",
+                    "${workspaceFolder}/main"
+                ]
+            },
             "options": {
                 "cwd": "${fileDirname}"
             },

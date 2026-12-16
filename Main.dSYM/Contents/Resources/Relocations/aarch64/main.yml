@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/liamthibodeau/Documents/GitHub/Inventory-Tracker/main'
+relocations:     []
+...

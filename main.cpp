@@ -26,10 +26,11 @@ int main() {
     do {
         std::cout << "=====INVENTORY MANAGEMENT SYSTEM=====" << std::endl;
         std::cout << "1. Display Inventory" << std::endl;
-        std::cout << "2. Add Item" << std::endl;
-        std::cout << "3. Remove Item" << std::endl;
-        std::cout << "4. Update Item" << std::endl;
-        std::cout << "5. Exit" << std::endl;
+        std::cout << "2. Filter Inventory By Category" << std::endl;
+        std::cout << "3. Add Item" << std::endl;
+        std::cout << "4. Remove Item" << std::endl;
+        std::cout << "5. Update Item" << std::endl;
+        std::cout << "6. Exit" << std::endl;
         std::cout << "Enter your choice: ";
         if (!(std::cin >> choice)) {
             if (std::cin.eof()) {
@@ -48,12 +49,15 @@ int main() {
                 displayInventory(inventory);
                 break;
             case 2:
-                addItem(inventory);
+                filterCategory(inventory);
                 break;
             case 3:
-                removeItem(inventory);
+                addItem(inventory);
                 break;
             case 4:
+                removeItem(inventory);
+                break;
+            case 5:
                 {
                     std::string itemName;
                     Item updatedItem;
@@ -84,7 +88,7 @@ int main() {
                     updateItem(inventory, itemName, updatedItem);
                 }
                 break;
-            case 5:
+            case 6:
                 std::cout << "Exiting..." << std::endl;
                 break;
             default:
